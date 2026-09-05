@@ -1,66 +1,112 @@
-"""
-=========================================
-College Vehicle Monitoring System
-Configuration File
-=========================================
-"""
+# ==========================================
+# College Vehicle Monitoring System
+# Configuration File
+# ==========================================
 
-# ==========================
-# Camera Configuration
-# ==========================
+
+# ==========================================
+# CAMERA SETTINGS
+# ==========================================
+
+# Default webcam
 CAMERA_INDEX = 0
-CAMERA_NAME = "Gate 1"
 
-# ==========================
-# YOLO Models
-# ==========================
+
+# ==========================================
+# VEHICLE DETECTION SETTINGS
+# ==========================================
+
+# YOLO vehicle detection model
 VEHICLE_MODEL = "models/yolov8n.pt"
+
+# Minimum confidence for vehicle detection
+VEHICLE_CONFIDENCE_THRESHOLD = 0.40
+
+
+# ==========================================
+# LICENSE PLATE DETECTION SETTINGS
+# ==========================================
+
+# YOLO license plate model
 PLATE_MODEL = "models/license_plate.pt"
 
-# ==========================
-# Detection Settings
-# ==========================
-CONFIDENCE_THRESHOLD = 0.50
+# Minimum confidence for license plate detection
+CONFIDENCE_THRESHOLD = 0.40
 
-# Vehicle classes to detect
-VEHICLE_CLASSES = [
-    "car",
-    "bus",
-    "truck",
-    "motorcycle"
-]
 
-# ==========================
-# OCR Configuration
-# ==========================
+# ==========================================
+# OCR SETTINGS
+# ==========================================
+
+# EasyOCR language
+#
+# English is enough for Indian vehicle
+# registration plates because the plates
+# contain English letters and numbers.
+#
 OCR_LANGUAGE = ["en"]
 
-# ==========================
-# Database
-# ==========================
+
+# ==========================================
+# DISPLAY SETTINGS
+# ==========================================
+
+# Vehicle bounding-box color
+# BGR format
+VEHICLE_BOX_COLOR = (0, 255, 0)
+
+# License plate bounding-box color
+# BGR format
+PLATE_BOX_COLOR = (255, 0, 0)
+
+# Text size
+FONT_SCALE = 0.6
+
+# Bounding-box thickness
+BOX_THICKNESS = 2
+
+
+# ==========================================
+# OCR FILTERING
+# ==========================================
+
+# Minimum OCR confidence
+MIN_OCR_CONFIDENCE = 0.40
+
+
+# ==========================================
+# TRACKING SETTINGS
+# ==========================================
+
+# How many frames a tracked vehicle can
+# temporarily disappear before we consider
+# the track lost.
+TRACK_BUFFER = 30
+
+# Minimum confidence for tracking
+TRACK_CONFIDENCE = 0.40
+
+
+# ==========================================
+# OCR HISTORY SETTINGS
+# ==========================================
+
+# Number of recent OCR readings maintained
+# for each tracked vehicle.
+OCR_HISTORY_SIZE = 5
+
+
+# ==========================================
+# DATABASE SETTINGS
+# ==========================================
+
 DATABASE_PATH = "database/vehicle_data.db"
 
-# ==========================
-# Export Settings
-# ==========================
-EXPORT_FOLDER = "exports"
 
-# ==========================
-# Upload Folder
-# ==========================
-UPLOAD_FOLDER = "uploads"
+# ==========================================
+# VEHICLE LOG SETTINGS
+# ==========================================
 
-# ==========================
-# Image Settings
-# ==========================
-FRAME_WIDTH = 640
-FRAME_HEIGHT = 480
-
-# Bounding Box Colors (BGR)
-VEHICLE_BOX_COLOR = (0, 255, 0)      # Green
-PLATE_BOX_COLOR = (255, 0, 0)        # Blue
-
-TEXT_COLOR = (255, 255, 255)
-
-BOX_THICKNESS = 2
-FONT_SCALE = 0.7
+# Time in seconds used to prevent repeated
+# processing of the same vehicle.
+LOG_COOLDOWN = 30

@@ -1,0 +1,887 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - College Vehicle Monitoring System</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* =========================================================
+           COLLEGE BANNER
+        ========================================================= */
+
+        .college-banner {
+            width: 100%;
+            height: 140px;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid #d6dce5;
+        }
+
+        .college-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* =========================================================
+           TOP BAR
+        ========================================================= */
+
+        .top-bar {
+            height: 45px;
+            background: #e8f2ff;
+            border-bottom: 1px solid #c7d9ee;
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            color: #0645ad;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .top-bar-title {
+            flex: 1;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #16a34a;
+            border-radius: 50%;
+        }
+
+        /* =========================================================
+           MAIN LAYOUT
+        ========================================================= */
+
+        .main-layout {
+            display: flex;
+            min-height: calc(100vh - 165px);
+        }
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        .sidebar {
+            width: 245px;
+            min-width: 245px;
+            background: linear-gradient(to bottom, #075bc9, #064ca9);
+            color: white;
+            overflow: hidden;
+        }
+
+        .menu-title {
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            background: #06459e;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            font-size: 22px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            height: 58px;
+            padding: 0 20px;
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            font-size: 15px;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .menu-item:hover {
+            background: #0b70e8;
+        }
+
+        .menu-item.active {
+            background: #063d87;
+            border-left: 5px solid white;
+            padding-left: 15px;
+        }
+
+        .menu-symbol {
+            width: 30px;
+            min-width: 30px;
+            text-align: center;
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        /* =========================================================
+           CONTENT
+        ========================================================= */
+
+        .content {
+            flex: 1;
+            padding: 28px;
+            overflow-x: hidden;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            color: #075bc9;
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        .section {
+            background: white;
+            border: 1px solid #e1e6ed;
+            border-radius: 9px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            height: 58px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .section-header h2 {
+            color: #075bc9;
+            font-size: 18px;
+        }
+
+        /* =========================================================
+           SETTINGS
+        ========================================================= */
+
+        .settings-list {
+            padding: 0 20px;
+        }
+
+        .setting-row {
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-name {
+            color: #374151;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .setting-description {
+            color: #7b8492;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .setting-value {
+            min-width: 180px;
+            text-align: right;
+            color: #475569;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* =========================================================
+           STATUS BADGES
+        ========================================================= */
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-online {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-info {
+            background: #e5f0ff;
+            color: #075bc9;
+        }
+
+        /* =========================================================
+           SYSTEM NOTE
+        ========================================================= */
+
+        .info-box {
+            padding: 20px;
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.7;
+            background: #f8fbff;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            background: #e8f2ff;
+            border-top: 1px solid #cbdcf0;
+            text-align: center;
+            padding: 14px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 200px;
+                min-width: 200px;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .college-banner {
+                height: 100px;
+            }
+
+            .setting-row {
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                padding: 15px 0;
+                gap: 8px;
+            }
+
+            .setting-value {
+                text-align: left;
+                min-width: auto;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .main-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+            }
+
+            .menu-item {
+                height: 48px;
+            }
+
+            .top-bar {
+                padding: 0 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         COLLEGE BANNER
+    ========================================================= -->
+
+    <div class="college-banner">
+
+        <img
+            src="{{ url_for('static', filename='images/college_banner.jpg') }}"
+            alt="College Banner"
+        >
+
+    </div>
+
+
+    <!-- =========================================================
+         TOP BAR
+    ========================================================= -->
+
+    <div class="top-bar">
+
+        <div class="top-bar-title">
+            College Vehicle Monitoring System
+        </div>
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            System Online
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MAIN LAYOUT
+    ========================================================= -->
+
+    <div class="main-layout">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ===================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="menu-title">
+
+                <span>MENU</span>
+
+                <span class="menu-icon">&#9776;</span>
+
+            </div>
+
+
+            <a href="/" class="menu-item">
+
+                <span class="menu-symbol">&#127968;</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="/vehicles" class="menu-item">
+
+                <span class="menu-symbol">&#128652;</span>
+
+                <span>Registered Vehicles</span>
+
+            </a>
+
+
+            <a href="/live" class="menu-item">
+
+                <span class="menu-symbol">&#128249;</span>
+
+                <span>Live Monitoring</span>
+
+            </a>
+
+
+            <a href="/vehicle-log" class="menu-item">
+
+                <span class="menu-symbol">&#8596;&#65039;</span>
+
+                <span>Vehicle IN/OUT Log</span>
+
+            </a>
+
+
+            <a href="/history" class="menu-item">
+
+                <span class="menu-symbol">&#128196;</span>
+
+                <span>Vehicle History</span>
+
+            </a>
+
+
+            <a href="/environment" class="menu-item">
+
+                <span class="menu-symbol">&#127793;</span>
+
+                <span>Environmental Data</span>
+
+            </a>
+
+
+            <a href="/reports" class="menu-item">
+
+                <span class="menu-symbol">&#128202;</span>
+
+                <span>Reports</span>
+
+            </a>
+
+
+            <a href="/settings" class="menu-item active">
+
+                <span class="menu-symbol">&#9881;&#65039;</span>
+
+                <span>Settings</span>
+
+            </a>
+
+        </aside>
+
+
+        <!-- =====================================================
+             CONTENT
+        ===================================================== -->
+
+        <div class="content">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+                <h1>Settings</h1>
+
+                <p>
+                    System configuration and monitoring information
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 SYSTEM INFORMATION
+            ================================================= -->
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <h2>
+                        System Information
+                    </h2>
+
+                </div>
+
+
+                <div class="settings-list">
+
+
+                    <!-- SYSTEM NAME -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                System Name
+                            </div>
+
+                            <div class="setting-description">
+                                Name of the monitoring application
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+                            College Vehicle Monitoring System
+                        </div>
+
+                    </div>
+
+
+                    <!-- WEB SERVER -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                Web Server
+                            </div>
+
+                            <div class="setting-description">
+                                Flask web application
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                RUNNING
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DATABASE -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                Database
+                            </div>
+
+                            <div class="setting-description">
+                                Vehicle and environmental data storage
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                CONNECTED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 VEHICLE MONITORING
+            ================================================= -->
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <h2>
+                        Vehicle Monitoring
+                    </h2>
+
+                </div>
+
+
+                <div class="settings-list">
+
+
+                    <!-- VEHICLE DETECTION -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                Vehicle Detection
+                            </div>
+
+                            <div class="setting-description">
+                                YOLO-based vehicle detection
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                ENABLED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LICENSE PLATE RECOGNITION -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                License Plate Recognition
+                            </div>
+
+                            <div class="setting-description">
+                                License plate detection and OCR
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                ENABLED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VEHICLE TRACKING -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                Vehicle Tracking
+                            </div>
+
+                            <div class="setting-description">
+                                Tracks vehicles across camera frames
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                ENABLED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GATE MONITORING -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                Gate Monitoring
+                            </div>
+
+                            <div class="setting-description">
+                                Detects vehicle entry and exit movement
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                ENABLED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ENVIRONMENTAL MONITORING
+            ================================================= -->
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <h2>
+                        Environmental Monitoring
+                    </h2>
+
+                </div>
+
+
+                <div class="settings-list">
+
+
+                    <!-- TEMPERATURE -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                Temperature Monitoring
+                            </div>
+
+                            <div class="setting-description">
+                                Environmental temperature measurement
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-info">
+                                °C
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HUMIDITY -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                Humidity Monitoring
+                            </div>
+
+                            <div class="setting-description">
+                                Environmental humidity measurement
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                ENABLED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PM2.5 -->
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <div class="setting-name">
+                                PM2.5 Monitoring
+                            </div>
+
+                            <div class="setting-description">
+                                Air particulate monitoring
+                            </div>
+
+                        </div>
+
+                        <div class="setting-value">
+
+                            <span class="status-badge status-online">
+                                ENABLED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 SYSTEM NOTE
+            ================================================= -->
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <h2>
+                        System Note
+                    </h2>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    The current settings page displays the
+                    configuration and operational status of the
+                    College Vehicle Monitoring System.
+
+                    Core detection settings are intentionally kept
+                    protected to prevent accidental changes to the
+                    working AI monitoring system.
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer>
+
+        College Vehicle Monitoring System
+
+    </footer>
+
+
+</body>
+
+</html>
